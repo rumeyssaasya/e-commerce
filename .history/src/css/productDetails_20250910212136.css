@@ -1,0 +1,12 @@
+.product-detail-card {
+    margin-right: 50px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.icon {
+    font-size: 40px;
+    margin: 10px;
+    cursor: pointer;
+}

@@ -1,0 +1,28 @@
+.product-detail-card {
+    margin-top: 40px;
+    margin-right: 50px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.icon {
+    font-size: 40px;
+    cursor: pointer;
+    margin: 0 10px;
+}
+
+.product-number {
+    display: flex;
+    align-items: center;
+}
+
+.add-basket-button {
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    background-color: #166894;
+    color: white;
+    font-size: 15px;
+    margin-top: 25px;
+}

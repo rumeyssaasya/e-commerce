@@ -1,0 +1,49 @@
+import React, { useEffect } from 'react'
+import { useSelector , useDispatch } from 'react-redux';
+import { useParams } from 'react-router-dom'; 
+import { setSelectedProduct } from '../redux/slices/productSlice';
+import { LuCircleMinus } from "react-icons/lu";
+import { TbCirclePlus } from "react-icons/tb";
+import '../css/productDetails.css'  
+
+function ProductDetail() {
+
+    const {id} = useParams();
+    const {products, selectedProduct} = useSelector((store)=>store.product);
+    const { price , image , title, description} = selectedProduct;
+
+    const dispatch=useDispatch();
+
+    useEffect(() => {
+        getProductById();
+    }, [])
+
+    const getProductById=()=>{
+        products && products.map((product)=>{
+            if(product.id==id){
+                dispatch(setSelectedProduct(product));
+            }
+        })
+    }
+
+  return (
+    <div className="product-detail-card" >
+        <div style={{marginRight:'50px'}}>
+            <img src={image} width={200} alt="" />
+        </div>
+        <div >
+            <h2 style={{fontFamily:'arial'}}>{title}</h2>
+            <p style={{fontFamily:'arial'}}>{description}</p>
+            <h1 style={{fontSize:'50px', fontWeight:'500', marginLeft:'10px',marginBottom:'10px',color:'#166894'}}>{price}₺</h1>
+            <div className='product-number'>
+                <TbCirclePlus className='icon'/> <span style={{fontSize:'35px'}}> 0 </span> <LuCircleMinus className='icon'/>  
+            </div>
+            <div>
+                <button className='add-basket-button' >Sepete Ekle</button>
+            </div>
+        </div>
+    </div>
+  )
+}
+
+export default ProductDetail

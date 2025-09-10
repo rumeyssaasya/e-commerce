@@ -1,0 +1,12 @@
+.product-detail-card {
+    margin-top: 50px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    style= {
+            {
+            marginTop: '30px', display:'flex', flexDirection:'row', alignItems:'center'
+        }
+    }
+}

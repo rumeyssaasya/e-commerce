@@ -1,0 +1,13 @@
+.product-image {
+    width: 120px;
+    height: 150px;
+    align-items: center;
+}
+
+.product-card {
+    width: 200px;
+    height: 300px;
+    box-shadow: 2px 2px 3px 3px lightgray;
+    border-radius: 10px;
+    margin: 15px;
+}

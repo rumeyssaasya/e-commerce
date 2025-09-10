@@ -1,0 +1,41 @@
+import React, { useEffect } from 'react'
+import { useSelector , useDispatch } from 'react-redux';
+import { useParams } from 'react-router-dom'; 
+import { setSelectedProduct } from '../redux/slices/productSlice';
+import '../css/productDetails.css'  
+
+function ProductDetail() {
+
+    const {id} = useParams();
+    const {products, selectedProduct} = useSelector((store)=>store.product);
+    const { price , image , title, description} = selectedProduct;
+
+    const dispatch=useDispatch();
+
+    useEffect(() => {
+        getProductById();
+    }, [])
+
+    const getProductById=()=>{
+        products && products.map((product)=>{
+            if(product.id==id){
+                dispatch(setSelectedProduct(product));
+            }
+        })
+    }
+
+  return (
+    <div className="product-detail-card" >
+        <div style={{marginRight:'50px'}}>
+            <img src={image} width={200} alt="" />
+        </div>
+        <div>
+            <h2 style={{fontFamily:'arial'}}>{title}</h2>
+            <p style={{fontFamily:'arial'}}>{description}</p>
+            <h1 style={{fontSize:'50px', fontWeight:'bold'}}>{price}₺</h1>
+        </div>
+    </div>
+  )
+}
+
+export default ProductDetail

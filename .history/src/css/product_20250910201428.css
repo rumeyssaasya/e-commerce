@@ -1,0 +1,10 @@
+.product-image {
+    width: 100px;
+}
+
+.product-card {
+    width: 150px;
+    height: 150px;
+    box-shadow: 2px 2px 3px 3px lightgray;
+    border-radius: 10px;
+}

@@ -1,0 +1,20 @@
+import React from 'react'
+import '../css/product.css'
+
+function Product({product}) {
+
+    const {id , price , image , title, description} = product;
+
+  return (
+    <div className='product-card'>
+        <img className="product-image" src={image} alt="" />
+        <div>
+            <p style={{textAlign:'center'}}>{title}</p>
+            <h3>{price}</h3>
+
+        </div>
+    </div>
+  )
+}
+
+export default Product

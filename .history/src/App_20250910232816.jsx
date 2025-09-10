@@ -1,0 +1,46 @@
+import { useState } from 'react'
+import Drawer from '@mui/material/Drawer';
+
+import './App.css'
+import PageContainer from './container/PageContainer'
+import Header from './components/Header'
+import RouterConfig from './config/RouterConfig'
+import Loading from './components/Loading'
+import { useSelector } from 'react-redux';
+
+function App() {
+  const {products}=useSelector((store) =>store.basket);
+  return (
+  <div>
+    <PageContainer>
+      <Header/>
+      <hr />
+      <RouterConfig/>
+      <Loading/>
+      <Drawer className='drawer' open={true} anchor='right'>
+        <h2 style={{display:'flex',justifyContent:'center'}}>Sepetim</h2>
+        <hr />
+        {
+          products && products.map((product) => {
+            return (
+              <div>
+                <div className='flex-row' style={{width:'400px' , marginTop:'18px'}}>
+                  <div className='drawer-img'>
+                    <img style={{marginLeft:'10px'}} src={product.image} width={60} height={75} />
+                  </div>
+                  <p className='product-title'>{product.title} </p>
+                  <p className='product-price'>{product.price}₺</p>
+                  <p className='product-count' >({product.count})</p>
+                </div>
+                <p style={{marginLeft:'15px'}}> <b>Toplam Fiyat:</b> {product.count*product.price}</p>
+              </div>
+            )
+          })
+        }
+      </Drawer>
+    </PageContainer>
+  </div>
+  )
+}
+
+export default App

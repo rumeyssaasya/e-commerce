@@ -44,7 +44,7 @@ export const basketSlice = createSlice({
             );
             writeFromBasketToStorage(state.products);
         },
-        
+
         setDrawer:(state)=>{
             state.drawer = !state.drawer;
         },
@@ -54,13 +54,35 @@ export const basketSlice = createSlice({
             state.products && state.products.map((product)=>{
                 state.totalAmount += product.price * product.count;
             } )
-        }
+        },
+        increaseCount: (state, action) => {
+            const product = state.products.find(product => product.id === action.payload);
+            if(product){
+                product.count += 1;
+                state.totalAmount = state.products.reduce((sum, p) => sum + product.price * p.count, 0);
+                writeFromBasketToStorage(state.products);
+            }
+            },
+
+            decreaseCount: (state, action) => {
+            const product = state.products.find(product => product.id === action.payload);
+            if(product){
+                if(product.count > 1){
+                product.count -= 1;
+                } else {
+                // count 1 ise ürün tamamen silinebilir
+                state.products = state.products.filter(product => product.id !== action.payload);
+                }
+                state.totalAmount = state.products.reduce((sum, p) => sum + product.price * product.count, 0);
+                writeFromBasketToStorage(state.products);
+            }
+            }
 
     },
     extraReducers: (builder) => {
     }
     })
 
-export const {addToBasket, setDrawer,calculateBasket ,deleteFromBasket } = basketSlice.actions
+export const {addToBasket, setDrawer,calculateBasket ,deleteFromBasket,increaseCount,decreaseCount } = basketSlice.actions
 
 export default basketSlice.reducer

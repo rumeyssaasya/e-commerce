@@ -38,6 +38,7 @@ body {
 .product-price {
   margin: 15px;
   font-weight: 600;
+  font-size: 25px;
   color: brown;
 }
 
@@ -54,4 +55,18 @@ body {
   background-color: rgb(34, 124, 177);
   color: #fff;
   cursor: pointer;
+}
+
+.icons {
+  font-size: 25px;
+  margin: 5px;
+  cursor: pointer;
+}
+
+.basket-price {
+  display: flex;
+  justify-content: center;
+  flex-direction: row;
+  align-items: center;
+
 }

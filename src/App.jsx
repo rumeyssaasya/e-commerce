@@ -6,26 +6,21 @@ import PageContainer from './container/PageContainer'
 import Header from './components/Header'
 import RouterConfig from './config/RouterConfig'
 import Loading from './components/Loading'
+
+import { LuCircleMinus } from "react-icons/lu";
+import { TbCirclePlus } from "react-icons/tb";
+
 import { useDispatch, useSelector } from 'react-redux';
-import { calculateBasket, setDrawer } from './redux/slices/basketSlice';
+import { calculateBasket, setDrawer,deleteFromBasket, increaseCount,decreaseCount } from './redux/slices/basketSlice';
 
 function App() {
   const {products , drawer, totalAmount}=useSelector((store) =>store.basket);
   const dispatch =useDispatch();
 
-      const deleteFromBasket = () => {
-          const payload ={
-              id,
-              price,
-              image,
-              title,
-              description,
-              count
-          }
-          dispatch(deleteFromBasket(payload));
-          dispatch(calculateBasket());
-          count=0;
-      }
+  const handleDelete = (product) => {
+    dispatch(deleteFromBasket(product));
+    dispatch(calculateBasket());
+  };
 
   useEffect(() => {
     dispatch(calculateBasket());
@@ -50,11 +45,15 @@ function App() {
                   </div>
                   <p className='product-title'>{product.title} </p>
                   <p className='product-price'>{product.price}₺</p>
-                  <p className='product-count' >({product.count})</p>
                 </div>
+                    <div className='basket-price'>
+                      <LuCircleMinus className='icons' onClick={() => dispatch(decreaseCount(product.id))}/>
+                      <span style={{fontWeight:'600',fontSize:'23px' }}>{product.count}</span>
+                      <TbCirclePlus className='icons' onClick={() => dispatch(increaseCount(product.id))}/>
+                  </div>
                 <div style={{display:'flex', flexDirection:'row', justifyContent:'space-between', alignItems:'center', padding:'10px 0', marginRight:'30px'}}>
                   <p style={{marginLeft:'15px', fontSize:'18px'}}> <span><b>Fiyat:</b></span> {product.count*product.price}₺</p>
-                  <button className='delete-production-btn'>Sil</button>
+                  <button className='delete-production-btn' onClick={() => handleDelete(product)}>Sil</button>
                 </div>
                 
               </div>

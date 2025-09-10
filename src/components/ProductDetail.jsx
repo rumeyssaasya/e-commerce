@@ -37,7 +37,6 @@ function ProductDetail() {
         }
         dispatch(addToBasket(payload));
         dispatch(calculateBasket());
-        count=0;
     }
 
     useEffect(() => {
